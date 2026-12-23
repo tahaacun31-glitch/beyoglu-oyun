@@ -1,0 +1,1430 @@
+```html
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Beyoğlu: Bir Öğrencinin Hayatı</title>
+    <style>
+        :root {
+            --bg-main: #0f172a;
+            --bg-card: #1e293b;
+            --bg-card-hover: #334155;
+            --bg-input: #0b1120;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --purple: #a855f7;
+            --border: #334155;
+            --radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Layout & Container */
+        .app-container {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            flex: 1;
+        }
+
+        /* Header Bar */
+        .top-bar {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 12px 14px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            position: sticky;
+            top: 6px;
+            z-index: 50;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .brand-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--accent);
+            letter-spacing: 0.3px;
+        }
+
+        .date-time-badge {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .money-badge {
+            background: rgba(34, 197, 94, 0.15);
+            color: var(--success);
+            border: 1px solid rgba(34, 197, 94, 0.4);
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        /* Buttons */
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            color: var(--text-main);
+            background: var(--bg-card-hover);
+            border: 1px solid var(--border);
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #082f49;
+            border-color: var(--accent);
+        }
+        .btn-primary:hover { background: var(--accent-hover); }
+
+        .btn-success {
+            background: var(--success);
+            color: #052e16;
+            border-color: var(--success);
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: #451a03;
+            border-color: var(--warning);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: #fff;
+            border-color: var(--danger);
+        }
+
+        .btn-sm {
+            padding: 8px 12px;
+            font-size: 0.82rem;
+            border-radius: 8px;
+            min-height: 36px;
+        }
+
+        /* Stats Grid */
+        .stats-panel {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+            gap: 8px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 10px;
+        }
+
+        .stat-item {
+            background: var(--bg-input);
+            padding: 7px 9px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.04);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .stat-value {
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .stat-bar-bg {
+            height: 6px;
+            background: #1e293b;
+            border-radius: 99px;
+            overflow: hidden;
+        }
+
+        .stat-bar-fill {
+            height: 100%;
+            border-radius: 99px;
+            transition: width 0.3s ease;
+        }
+
+        /* Navigation Tabs */
+        .tabs-nav {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+        }
+
+        .tab-btn {
+            background: var(--bg-card);
+            color: var(--text-muted);
+            padding: 9px 4px;
+            font-size: 0.78rem;
+            flex-direction: column;
+            gap: 2px;
+            border: 1px solid var(--border);
+        }
+
+        .tab-btn.active {
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        /* Main Cards */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 8px;
+        }
+
+        /* Story Log */
+        .story-box {
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px;
+            max-height: 290px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 0.92rem;
+        }
+
+        .log-entry {
+            padding: 8px 10px;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.03);
+            border-left: 3px solid var(--accent);
+        }
+        .log-entry.event { border-left-color: var(--purple); background: rgba(168,85,247,0.08); }
+        .log-entry.danger { border-left-color: var(--danger); background: rgba(239,68,68,0.1); }
+        .log-entry.success { border-left-color: var(--success); background: rgba(34,197,94,0.08); }
+        .log-entry.warning { border-left-color: var(--warning); background: rgba(245,158,11,0.08); }
+        .log-meta { font-size: 0.72rem; color: var(--text-muted); margin-bottom: 2px; }
+
+        /* Action Grid */
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 8px;
+        }
+
+        .action-btn {
+            text-align: left;
+            justify-content: flex-start;
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 10px 12px;
+            background: #243247;
+            border: 1px solid #3b4d68;
+            gap: 2px;
+        }
+        .action-btn:hover { background: #2e405b; border-color: var(--accent); }
+        .action-sub { font-size: 0.74rem; color: var(--text-muted); font-weight: 400; }
+
+        /* Free Text Input */
+        .free-input-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        input[type="text"], input[type="number"], select, textarea {
+            width: 100%;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            font-family: inherit;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        /* Lists & Grids */
+        .list-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 10px;
+        }
+
+        .entity-card {
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .entity-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .badge {
+            font-size: 0.72rem;
+            padding: 2px 8px;
+            border-radius: 99px;
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* Tables */
+        .table-wrap {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+        th, td {
+            text-align: left;
+            padding: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+        th { color: var(--text-muted); font-weight: 600; }
+
+        /* Map Box */
+        .school-map {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            background: var(--bg-input);
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+        .map-room {
+            background: #1e293b;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 8px;
+            text-align: center;
+            font-size: 0.75rem;
+        }
+        .map-room.here {
+            border-color: var(--accent);
+            background: rgba(56, 189, 248, 0.12);
+        }
+
+        /* Setup Screen & Modals */
+        .setup-overlay, .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.94);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            overflow-y: auto;
+        }
+        .modal-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+        }
+
+        .hidden { display: none !important; }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent);
+            color: #082f49;
+            padding: 10px 18px;
+            border-radius: 99px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            z-index: 200;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .form-group label {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BAŞLANGIÇ KARAKTER OLUŞTURMA EKRANI -->
+    <div id="setupScreen" class="setup-overlay">
+        <div class="modal-box">
+            <div>
+                <h1 style="font-size:1.4rem; color:var(--accent);">🏫 Beyoğlu: Bir Öğrencinin Hayatı</h1>
+                <p style="font-size:0.86rem; color:var(--text-muted); margin-top:4px;">
+                    Gerçekçi yatılı lise yaşam simülasyonuna hoş geldin! Başlamadan önce karakterini oluştur.
+                </p>
+            </div>
+
+            <div class="form-group">
+                <label>Karakterinin adı ne?</label>
+                <input type="text" id="setupName" placeholder="Örn: Ahmet, Yusuf, Kerem..." maxlength="24">
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                <div class="form-group">
+                    <label>Kaç yaşındasın?</label>
+                    <select id="setupAge">
+                        <option value="14">14 yaş</option>
+                        <option value="15" selected>15 yaş</option>
+                        <option value="16">16 yaş</option>
+                        <option value="17">17 yaş</option>
+                        <option value="18">18 yaş</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Kaçıncı sınıftasın?</label>
+                    <select id="setupGrade">
+                        <option value="9. Sınıf">9. Sınıf</option>
+                        <option value="10. Sınıf" selected>10. Sınıf</option>
+                        <option value="11. Sınıf">11. Sınıf</option>
+                        <option value="12. Sınıf">12. Sınıf</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Başlangıç kişiliğin nasıl olsun?</label>
+                <select id="setupPersonality">
+                    <option value="dengeli">Dengeli ve Uyumlu (Her alanda standart başlangıç)</option>
+                    <option value="caliskan">Çalışkan ve Disiplinli (+Ders, +Disiplin, -Mutluluk)</option>
+                    <option value="sosyal">Sosyal ve Neşeli (+Arkadaşlık, +Mutluluk, -Ders)</option>
+                    <option value="yaramaz">Yaramaz ve Özgür Ruhlu (+Mutluluk, +Enerji, -Disiplin)</option>
+                </select>
+            </div>
+
+            <button class="btn-primary" onclick="startNewGame()">🚀 Yatılı Lise Hayatına Başla (2.000 TL Burs ile)</button>
+            <button id="resumeBtn" class="btn-success hidden" onclick="loadExistingGame()">💾 Kayıtlı Oyuna Devam Et</button>
+        </div>
+    </div>
+
+    <!-- ANA UYGULAMA -->
+    <div id="mainApp" class="app-container hidden">
+
+        <!-- ÜST BAR -->
+        <header class="top-bar">
+            <div>
+                <div class="brand-title">🏫 Beyoğlu: Bir Öğrencinin Hayatı</div>
+                <div class="date-time-badge">
+                    <span id="uiDate">1 Eylül 2026 Pazartesi</span> •
+                    <span id="uiPeriod">Sabah (06:30)</span> •
+                    <span id="uiPlayerBadge">Öğrenci</span>
+                </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <div class="money-badge" id="uiMoney">💰 2.000 TL</div>
+                <button class="btn-sm" onclick="saveGame(true)" title="Manuel Kaydet">💾 Kaydet</button>
+                <button class="btn-sm" onclick="openTab('sistem')" title="Ayarlar & Yedek">⚙️</button>
+            </div>
+        </header>
+
+        <!-- İSTATİSTİKLER -->
+        <section class="stats-panel" id="statsPanel">
+            <!-- JS ile doldurulacak -->
+        </section>
+
+        <!-- SEKME MENÜSÜ -->
+        <nav class="tabs-nav">
+            <button class="tab-btn active" data-tab="oyun" onclick="openTab('oyun')"><span>🎮</span><span>Yaşam</span></button>
+            <button class="tab-btn" data-tab="kantin" onclick="openTab('kantin')"><span>🥪</span><span>Kantin</span></button>
+            <button class="tab-btn" data-tab="sosyal" onclick="openTab('sosyal')"><span>👥</span><span>Çevre</span></button>
+            <button class="tab-btn" data-tab="ekonomi" onclick="openTab('ekonomi')"><span>💳</span><span>Ekonomi</span></button>
+            <button class="tab-btn" data-tab="sistem" onclick="openTab('sistem')"><span>📋</span><span>Kayıt</span></button>
+        </nav>
+
+        <!-- SEKME 1: ANA YAŞAM VE KARAR EKRANI -->
+        <main id="tab-oyun" class="card">
+            <div class="card-title">
+                <span id="sceneTitle">🛏️ Yurt Odası - Sabah</span>
+                <span class="badge" id="uiDayType">Hafta İçi</span>
+            </div>
+
+            <!-- Günlük Görev Özeti -->
+            <div id="dailyTaskBanner" style="font-size:0.82rem; background:rgba(56,189,248,0.08); border:1px solid rgba(56,189,248,0.25); padding:8px 10px; border-radius:8px; color:var(--text-main);">
+                🎯 Günlük Hedef: Sabah etüdüne karar ver, beslenmeni ihmal etme ve arkadaşlarınla vakit geçir.
+            </div>
+
+            <!-- Basit Okul Haritası -->
+            <div class="school-map" id="schoolMap"></div>
+
+            <!-- Hikaye ve Olay Günlüğü -->
+            <div class="story-box" id="storyLog"></div>
+
+            <!-- Mevcut Dönemin Seçenekleri -->
+            <div style="font-size:0.82rem; font-weight:700; color:var(--text-muted); margin-top:2px;">
+                ⚡ Yapabileceğin Eylemler (Karar senin):
+            </div>
+            <div class="actions-grid" id="actionsGrid"></div>
+
+            <!-- Özgür Karar / Serbest Komut -->
+            <div style="border-top:1px solid var(--border); padding-top:10px;">
+                <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:4px;">
+                    ✍️ Kendi cümlelerinle karar ver (Örn: "Acun'la kantine gitmek istiyorum", "Miraç'a dürüm ısmarlayacağım", "Etüde katılmayacağım", "Halil Yılmaz ile konuş"):
+                </div>
+                <div class="free-input-row">
+                    <input type="text" id="freeCommandInput" placeholder="Ne yapmak istiyorsun? Yaz ve gönder..." onkeydown="if(event.key==='Enter') handleFreeCommand()">
+                    <button class="btn-primary" onclick="handleFreeCommand()">Uygula</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- SEKME 2: KANTİN -->
+        <section id="tab-kantin" class="card hidden">
+            <div class="card-title">
+                <span>🥪 Okul Kantini</span>
+                <button class="btn-sm" onclick="sitAtCanteenWithFriends()">☕ Arkadaşlarla Otur</button>
+            </div>
+            <p style="font-size:0.84rem; color:var(--text-muted);">
+                Ürünleri sepete ekleyip toplu satın alabilirsin. Fiyatlar zaman zaman piyasa şartlarına göre güncellenir.
+            </p>
+            <div class="list-grid" id="canteenProducts"></div>
+            <div id="canteenCartBox" style="background:var(--bg-input); padding:12px; border-radius:10px; border:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                <div>
+                    <div style="font-size:0.85rem; color:var(--text-muted);">Sepet Toplamı:</div>
+                    <div style="font-size:1.1rem; font-weight:800; color:var(--success);" id="cartTotalText">0 TL (0 ürün)</div>
+                </div>
+                <div style="display:flex; gap:8px;">
+                    <button class="btn-sm" onclick="clearCart()">Temizle</button>
+                    <button class="btn-success" onclick="checkoutCart()">🛒 Satın Al</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEKME 3: SOSYAL (ARKADAŞLAR & YÖNETİM) -->
+        <section id="tab-sosyal" class="card hidden">
+            <div class="card-title"><span>👥 Arkadaş Grubum</span></div>
+            <div class="list-grid" id="friendsList"></div>
+
+            <div class="card-title" style="margin-top:8px;"><span>👔 Okul ve Yönetim Kadrosu</span></div>
+            <div class="list-grid" id="adminsList"></div>
+
+            <div class="card-title" style="margin-top:8px;"><span>📜 Ortak Anılar & Geçmiş</span></div>
+            <div id="memoriesList" style="font-size:0.85rem; color:var(--text-muted); display:flex; flex-direction:column; gap:6px;"></div>
+        </section>
+
+        <!-- SEKME 4: EKONOMİ & HARCAMA RAPORU -->
+        <section id="tab-ekonomi" class="card hidden">
+            <div class="card-title">
+                <span>💳 Ekonomi & Bütçe Takibi</span>
+                <span class="badge" id="debtSummaryBadge">Borç: 0 TL</span>
+            </div>
+
+            <div class="list-grid">
+                <div class="entity-card">
+                    <div style="font-weight:700; color:var(--accent);">💸 Hızlı Para İşlemleri</div>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;">
+                        <select id="moneyTargetFriend" style="flex:1; min-width:110px;">
+                            <option value="Miraç">Miraç</option>
+                            <option value="Memre">Memre</option>
+                            <option value="İbrahim">İbrahim</option>
+                            <option value="Acun">Acun</option>
+                        </select>
+                        <input type="number" id="moneyAmount" value="100" min="10" max="5000" style="width:95px;">
+                    </div>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:4px;">
+                        <button class="btn-sm btn-warning" onclick="moneyAction('borrow')">Borç Al</button>
+                        <button class="btn-sm btn-primary" onclick="moneyAction('repay')">Borç Öde</button>
+                        <button class="btn-sm" onclick="moneyAction('gift')">Para Ver</button>
+                        <button class="btn-sm btn-success" onclick="moneyAction('treat')">Dürüm Ismarla (100 TL)</button>
+                    </div>
+                </div>
+
+                <div class="entity-card">
+                    <div style="font-weight:700; color:var(--success);">📊 Ay Özeti (2.000 TL Burs)</div>
+                    <div id="monthlySummaryText" style="font-size:0.86rem; line-height:1.6;"></div>
+                </div>
+            </div>
+
+            <div class="card-title" style="margin-top:8px;"><span>🧾 Son Para İşlemleri</span></div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Tarih</th><th>Açıklama</th><th>Tutar</th><th>Bakiye</th></tr>
+                    </thead>
+                    <tbody id="transactionsTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SEKME 5: KAYIT, YEDEK VE RAPOR -->
+        <section id="tab-sistem" class="card hidden">
+            <div class="card-title"><span>💾 Kayıt ve Kalıcılık Sistemi</span></div>
+            <p style="font-size:0.85rem; color:var(--text-muted);">
+                Oyun her gün otomatik olarak tarayıcıya (localStorage) kaydedilir. Telefon değiştirsen bile yedeğini dışa aktarıp başka cihazda içe aktarabilirsin.
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                <button class="btn-success" onclick="saveGame(true)">💾 Manuel Kaydet</button>
+                <button class="btn-primary" onclick="exportSave()">📤 Yedeği Dışa Aktar (JSON)</button>
+                <button class="btn-warning" onclick="document.getElementById('importFile').click()">📥 Yedek İçe Aktar</button>
+                <input type="file" id="importFile" accept=".json" class="hidden" onchange="importSave(event)">
+                <button class="btn-danger" onclick="confirmReset()">🗑️ Oyunu Sıfırla</button>
+            </div>
+
+            <div class="card-title" style="margin-top:10px;"><span>📚 Ders & Disiplin Durumu</span></div>
+            <div id="academicReport" style="font-size:0.88rem; line-height:1.7;"></div>
+        </section>
+
+    </div>
+
+    <!-- GENEL MESAJ / RAPOR MODALI -->
+    <div id="modalOverlay" class="modal-overlay hidden">
+        <div class="modal-box">
+            <h2 id="modalTitle" style="font-size:1.15rem; color:var(--accent);">Bilgi</h2>
+            <div id="modalBody" style="font-size:0.9rem; line-height:1.6;"></div>
+            <div id="modalActions" style="display:flex; justify-content:flex-end; gap:8px;">
+                <button class="btn-primary" onclick="closeModal()">Tamam</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script>
+        /* =========================================================
+           BEYOĞLU: BİR ÖĞRENCİNİN HAYATI - OYUN MOTORU
+           ========================================================= */
+
+        const SAVE_KEY = 'beyoglu_yasam_sim_v1';
+        const PERIODS = ['Sabah', 'Öğle', 'Akşam', 'Gece'];
+        const PERIOD_TIMES = ['06:30', '12:30', '18:30', '22:45'];
+        const DAY_NAMES = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'];
+        const MONTH_NAMES = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+        const SCHOOL_ROOMS = ['🛏️ Yurt', '📚 Sınıf', '🥪 Kantin', '🍽️ Yemekhane', '🚶 Koridor', '⚽ Bahçe'];
+
+        let state = null;
+        let cart = {}; // { productId: count }
+
+        const DEFAULT_CANTEEN = [
+            { id: 'tost', name: 'Kaşarlı Tost', emoji: '🥪', price: 45, hunger: 32, thirst: -5, energy: 12, happy: 6 },
+            { id: 'ayran', name: 'Ayran', emoji: '🥛', price: 15, hunger: 4, thirst: 28, energy: 4, happy: 2 },
+            { id: 'su', name: 'Su (0.5L)', emoji: '💧', price: 10, hunger: 0, thirst: 35, energy: 5, happy: 1 },
+            { id: 'kola', name: 'Kola', emoji: '🥤', price: 30, hunger: 2, thirst: 22, energy: 8, happy: 7 },
+            { id: 'cikolata', name: 'Çikolata', emoji: '🍫', price: 25, hunger: 10, thirst: -4, energy: 10, happy: 10 },
+            { id: 'biskuvi', name: 'Bisküvi', emoji: '🍪', price: 20, hunger: 14, thirst: -5, energy: 6, happy: 4 },
+            { id: 'cips', name: 'Cips', emoji: '🍟', price: 35, hunger: 15, thirst: -10, energy: 4, happy: 8 },
+            { id: 'sandvic', name: 'Sandviç', emoji: '🥖', price: 50, hunger: 38, thirst: -4, energy: 14, happy: 6 },
+            { id: 'meyvesuyu', name: 'Meyve Suyu', emoji: '🧃', price: 20, hunger: 2, thirst: 25, energy: 6, happy: 5 },
+            { id: 'pogaca', name: 'Poğaça', emoji: '🥐', price: 20, hunger: 18, thirst: -4, energy: 7, happy: 4 },
+            { id: 'kahve', name: 'Nescafe / Çay', emoji: '☕', price: 15, hunger: 0, thirst: 12, energy: 14, happy: 6 }
+        ];
+
+        function createInitialState(name, age, grade, personality) {
+            let stats = {
+                mutluluk: 65,
+                enerji: 75,
+                yorgunluk: 20,
+                aclik: 25,
+                susuzluk: 25,
+                ders: 55,
+                disiplin: 80
+            };
+
+            if (personality === 'caliskan') {
+                stats.ders = 70; stats.disiplin = 90; stats.mutluluk = 55;
+            } else if (personality === 'sosyal') {
+                stats.mutluluk = 78; stats.ders = 48;
+            } else if (personality === 'yaramaz') {
+                stats.mutluluk = 75; stats.enerji = 85; stats.disiplin = 60;
+            }
+
+            return {
+                player: { name, age, grade, personality, location: '🛏️ Yurt' },
+                date: { day: 1, month: 8, year: 2026, dayOfWeek: 0, totalDays: 1 }, // 8 = Eylül, 0 = Pazartesi
+                periodIndex: 0, // 0: Sabah, 1: Öğle, 2: Akşam, 3: Gece
+                money: 2000,
+                stats,
+                penalties: 0,
+                etutDoneToday: false,
+                sleptLate: false,
+                examsTaken: 0,
+                transactions: [
+                    { date: '1 Eyl 2026', desc: 'Yurt ve Hafızlık Bursu', amount: 2000, balance: 2000 }
+                ],
+                monthlyIncome: 2000,
+                monthlyExpense: 0,
+                canteen: JSON.parse(JSON.stringify(DEFAULT_CANTEEN)),
+                friends: [
+                    {
+                        id: 'mirac', name: 'Miraç', emoji: '😎', level: personality === 'sosyal' ? 62 : 52, debtToMe: 0, iOwe: 0,
+                        personality: 'Enerjik ve kantin müdavimi', humor: 'Hazırcevap ve takılgan',
+                        hobby: 'Kantin sohbeti, futbol', habit: 'Sık sık teneffüste kantine çağırır',
+                        relations: 'Memre ve Acun ile çok iyi anlaşır.'
+                    },
+                    {
+                        id: 'memre', name: 'Memre', emoji: '🍔', level: personality === 'sosyal' ? 60 : 50, debtToMe: 0, iOwe: 0,
+                        personality: 'Keyifçi ve dışarı çıkmayı seven', humor: 'Sakin ama iğneleyici',
+                        hobby: 'Dürüm yemek, Alibeyköy gezisi', habit: 'Akşamları dışarıda yemek önerir',
+                        relations: 'Miraç ile sık plan yapar.'
+                    },
+                    {
+                        id: 'ibrahim', name: 'İbrahim', emoji: '🧠', level: personality === 'caliskan' ? 60 : 48, debtToMe: 0, iOwe: 0,
+                        personality: 'Mantıklı, tartışmayı seven ve ilkeli', humor: 'Kuru mizah',
+                        hobby: 'Kitap, gündem tartışmaları, deneme sınavı', habit: 'Fikir ayrılığında uzun uzun tartışır',
+                        relations: 'Acun’un şakalarına bazen göz devirir.'
+                    },
+                    {
+                        id: 'acun', name: 'Acun', emoji: '🤣', level: personality === 'yaramaz' ? 65 : 55, debtToMe: 0, iOwe: 0,
+                        personality: 'Eğlenceli, biraz sakar ve sürprizci', humor: 'Abartılı ve absürt',
+                        hobby: 'Şaka yapmak, oyun oynamak, Şabi gezisi', habit: 'Her gün başına komik bir olay gelir',
+                        relations: 'Grubun neşe kaynağıdır.'
+                    }
+                ],
+                admins: [
+                    { name: 'Mahmut Yelek', role: 'Okul Müdürü', style: 'Otoriter, ani sınıf ziyaretleriyle ünlü', opinion: 60, loc: '📚 Sınıf' },
+                    { name: 'Halil Yılmaz', role: 'Baş Müdür Yardımcısı', style: 'Titiz, koridorlarda devriye gezer', opinion: 58, loc: '🚶 Koridor' },
+                    { name: 'Selahattin', role: 'Müdür Yardımcısı', style: 'Sorgulayıcı, öğrencileri odasına çağırır', opinion: 55, loc: '🚶 Koridor' },
+                    { name: 'Vedat', role: 'Müdür Yardımcısı', style: 'Kuralcı, kılık kıyafet ve saat kontrolcüsü', opinion: 55, loc: '⚽ Bahçe' },
+                    { name: 'Möz', role: 'Müdür Yardımcısı', style: 'Tahmin edilemez, beklenmedik anda çıkar', opinion: 55, loc: '🥪 Kantin' },
+                    { name: 'Yemen', role: 'Müdür Yardımcısı', style: 'Yurt sorumlusu, gece ve sabah denetimi yapar', opinion: 56, loc: '🛏️ Yurt' }
+                ],
+                logs: [
+                    { meta: '1 Eyl 2026 • Sabah', text: `Yeni eğitim dönemi başladı! Yurtta ranzanda gözlerini açtın. Hesabına 2.000 TL Yurt ve Hafızlık Bursu yattı. Oda arkadaşların Miraç, Memre, İbrahim ve Acun da hazırlanıyor.`, type: 'success' }
+                ],
+                memories: ['İlk gün yurtta uyanış ve 2.000 TL bursun hesaba yatışı.']
+            };
+        }
+
+        /* ================= YARDIMCI FONKSİYONLAR ================= */
+        function clamp(val, min = 0, max = 100) {
+            return Math.max(min, Math.min(max, Math.round(val)));
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+        }
+
+        function showModal(title, bodyHtml, buttonsHtml = null) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalBody').innerHTML = bodyHtml;
+            document.getElementById('modalActions').innerHTML = buttonsHtml || `<button class="btn-primary" onclick="closeModal()">Tamam</button>`;
+            document.getElementById('modalOverlay').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.add('hidden');
+        }
+
+        function formatDateShort() {
+            return `${state.date.day} ${MONTH_NAMES[state.date.month].slice(0, 3)} ${state.date.year}`;
+        }
+
+        function addLog(text, type = 'normal') {
+            const meta = `${formatDateShort()} • ${PERIODS[state.periodIndex]}`;
+            state.logs.unshift({ meta, text, type });
+            if (state.logs.length > 80) state.logs.pop();
+        }
+
+        function addMemory(text) {
+            state.memories.unshift(`${formatDateShort()}: ${text}`);
+            if (state.memories.length > 30) state.memories.pop();
+        }
+
+        function addTransaction(desc, amount) {
+            const cleanAmount = Math.round(Number(amount) || 0);
+            state.money = Math.round(state.money + cleanAmount);
+            if (cleanAmount > 0) state.monthlyIncome += cleanAmount;
+            else state.monthlyExpense += Math.abs(cleanAmount);
+
+            state.transactions.unshift({
+                date: formatDateShort(),
+                desc,
+                amount: cleanAmount,
+                balance: state.money
+            });
+            if (state.transactions.length > 60) state.transactions.pop();
+            saveGame(false); // Her para işleminde anlık otomatik kayıt
+        }
+
+        function applyStats(changes) {
+            for (const [k, v] of Object.entries(changes)) {
+                if (state.stats[k] !== undefined) {
+                    state.stats[k] = clamp(state.stats[k] + v);
+                }
+            }
+            // İstatistiklerin birbirini gerçekçi etkilemesi
+            if (state.stats.aclik >= 80) state.stats.enerji = clamp(state.stats.enerji - 4);
+            if (state.stats.yorgunluk >= 85) state.stats.ders = clamp(state.stats.ders - 2);
+        }
+
+        function changeFriend(id, delta) {
+            const f = state.friends.find(x => x.id === id || x.name.toLowerCase() === id.toLowerCase());
+            if (f) f.level = clamp(f.level + delta);
+        }
+
+        function randomAdmin() {
+            return state.admins[Math.floor(Math.random() * state.admins.length)];
+        }
+
+        function moveAdminsRandomly() {
+            state.admins.forEach(a => {
+                a.loc = SCHOOL_ROOMS[Math.floor(Math.random() * SCHOOL_ROOMS.length)];
+            });
+        }
+
+        /* ================= OYUN BAŞLATMA / KAYIT ================= */
+        function startNewGame() {
+            const name = document.getElementById('setupName').value.trim() || 'Öğrenci';
+            const age = parseInt(document.getElementById('setupAge').value, 10);
+            const grade = document.getElementById('setupGrade').value;
+            const personality = document.getElementById('setupPersonality').value;
+
+            state = createInitialState(name, age, grade, personality);
+            document.getElementById('setupScreen').classList.add('hidden');
+            document.getElementById('mainApp').classList.remove('hidden');
+            saveGame(false);
+            renderAll();
+            showToast('Oyun başladı! Başarılar ' + name + '!');
+        }
+
+        function saveGame(showMsg = false) {
+            if (!state) return;
+            try {
+                localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+                if (showMsg) showToast('💾 Oyun kaydedildi!');
+            } catch (e) {
+                showToast('Kayıt hatası: Depolama alanı dolu olabilir.');
+            }
+        }
+
+        function loadExistingGame() {
+            try {
+                const raw = localStorage.getItem(SAVE_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (!parsed || !parsed.player || typeof parsed.money !== 'number') {
+                    showToast('Kayıt dosyası bozuk veya eksik.');
+                    return;
+                }
+                state = parsed;
+                document.getElementById('setupScreen').classList.add('hidden');
+                document.getElementById('mainApp').classList.remove('hidden');
+                renderAll();
+                showToast('Kayıtlı oyun yüklendi!');
+            } catch (e) {
+                showToast('Kayıt okunamadı.');
+            }
+        }
+
+        function exportSave() {
+            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `beyoglu_yedek_${state.date.day}_${state.date.month+1}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('📤 Yedek dosyası indirildi!');
+        }
+
+        function importSave(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(evt) {
+                try {
+                    const parsed = JSON.parse(evt.target.result);
+                    if (parsed && parsed.player && typeof parsed.money === 'number') {
+                        state = parsed;
+                        saveGame(false);
+                        renderAll();
+                        showToast('📥 Yedek başarıyla yüklendi!');
+                    } else {
+                        showToast('Geçersiz yedek dosyası!');
+                    }
+                } catch {
+                    showToast('Dosya okunamadı!');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function confirmReset() {
+            showModal(
+                'Oyunu Sıfırla',
+                'Tüm ilerlemen, paran ve arkadaşlıkların silinecek. Emin misin?',
+                `<button onclick="closeModal()">İptal</button><button class="btn-danger" onclick="localStorage.removeItem(SAVE_KEY); location.reload();">Evet, Sıfırla</button>`
+            );
+        }
+
+        /* ================= ZAMAN İLERLETME & OLAYLAR ================= */
+        function advancePeriod() {
+            state.periodIndex++;
+            moveAdminsRandomly();
+
+            // Doğal ihtiyaç artışı
+            applyStats({ aclik: 10, susuzluk: 12, enerji: -6, yorgunluk: 5 });
+
+            if (state.periodIndex >= 4) {
+                state.periodIndex = 0;
+                state.date.day++;
+                state.date.dayOfWeek = (state.date.dayOfWeek + 1) % 7;
+                state.date.totalDays++;
+                state.etutDoneToday = false;
+
+                if (state.sleptLate) {
+                    applyStats({ yorgunluk: 18, enerji: -15 });
+                    addLog('Dün gece geç yattığın için sabah yorgun uyandın.', 'warning');
+                    state.sleptLate = false;
+                }
+
+                // Ay sonu ve yeni ay bursu
+                if (state.date.day > 30) {
+                    const prevIncome = state.monthlyIncome;
+                    const prevExpense = state.monthlyExpense;
+                    state.date.day = 1;
+                    state.date.month++;
+                    if (state.date.month > 11) {
+                        state.date.month = 0;
+                        state.date.year++;
+                    }
+                    state.monthlyIncome = 0;
+                    state.monthlyExpense = 0;
+                    addTransaction('Yurt ve Hafızlık Bursu', 2000);
+                    addLog('Yeni ay başladı! Hesabına 2.000 TL Yurt ve Hafızlık Bursu yatırıldı.', 'success');
+
+                    // Kantin fiyatları ara sıra değişsin
+                    state.canteen.forEach(item => {
+                        const diff = Math.floor(Math.random() * 7) - 2; // -2 ile +4 TL
+                        item.price = Math.max(10, item.price + diff);
+                    });
+
+                    showModal('📊 Aylık Harcama Raporu', `
+                        <p>Geçen ay sona erdi ve yeni ay başladı!</p>
+                        <ul style="margin:8px 0 8px 18px;">
+                            <li>Toplam Gelir: <b>+${prevIncome.toLocaleString('tr-TR')} TL</b></li>
+                            <li>Toplam Harcama: <b>-${prevExpense.toLocaleString('tr-TR')} TL</b></li>
+                            <li>Yeni Burs Yatışı: <b>+2.000 TL</b></li>
+                            <li>Güncel Bakiye: <b>${state.money.toLocaleString('tr-TR')} TL</b></li>
+                        </ul>
+                        <p style="font-size:0.82rem; color:var(--text-muted);">Kantin fiyatları piyasa durumuna göre güncellendi.</p>
+                    `);
+                }
+            }
+
+            // Her dönem ve gün geçişinde otomatik kayıt
+            saveGame(false);
+            triggerRandomEvent();
+            renderAll();
+        }
+
+        function triggerRandomEvent() {
+            const roll = Math.random();
+            if (roll > 0.45) return; // Her dönem büyük olay olmasın, sakin günler de olsun
+
+            const events = [
+                () => {
+                    const a = randomAdmin();
+                    addLog(`👔 ${a.name} (${a.role}) ${a.loc} civarında karşına çıktı. "${a.style.split(',')[0]} bir tavırla selam verip etrafı kontrol etti."`, 'event');
+                },
+                () => {
+                    changeFriend('mirac', 3);
+                    addLog('😎 Miraç yanına geldi: "Kanka teneffüste kantine inelim, bi tost patlatalım!"', 'event');
+                },
+                () => {
+                    changeFriend('acun', 4);
+                    applyStats({ mutluluk: 6 });
+                    addLog('🤣 Acun koridorda terliğini kaybetmiş halde komik bir hikâye anlattı, tüm kat gülmekten kırıldı.', 'event');
+                    addMemory('Acun’un koridorda terliğini kaybetme olayı.');
+                },
+                () => {
+                    changeFriend('ibrahim', -2);
+                    applyStats({ mutluluk: -2, ders: 2 });
+                    addLog('🧠 İbrahim seninle eğitim sistemi ve disiplin kuralları üzerine hararetli bir tartışmaya girdi.', 'event');
+                },
+                () => {
+                    addLog('🍔 Memre kulağına eğildi: "Akşam yemeği boşver, izin koparırsak dışarıda dürüm yiyelim mi?"', 'event');
+                }
+            ];
+            events[Math.floor(Math.random() * events.length)]();
+        }
+
+        /* ================= EYLEMLER (SABAH/ÖĞLE/AKŞAM/GECE) ================= */
+        function getPeriodActions() {
+            const isWeekend = state.date.dayOfWeek >= 5;
+            const p = state.periodIndex;
+
+            if (p === 0) { // SABAH
+                if (isWeekend) {
+                    return [
+                        { title: '😴 Geç Uyan ve Dinlen', sub: 'Hafta sonu keyfi (+Enerji, +Mutluluk)', fn: () => { applyStats({ enerji: 18, yorgunluk: -20, mutluluk: 10 }); addLog('Hafta sonu olduğu için güzelce uyuyup dinlendin.'); advancePeriod(); } },
+                        { title: '🍽️ Yemekhane Kahvaltısı', sub: 'Ücretsiz (-Açlık, +Enerji)', fn: () => { applyStats({ aclik: -35, susuzluk: -15, enerji: 10 }); addLog('Yemekhanede ücretsiz kahvaltı yaptın.'); advancePeriod(); } },
+                        { title: '📚 Ekstra Ders Çalış', sub: 'Hafta sonu tekrarı (+Ders, +Yorgunluk)', fn: () => { applyStats({ ders: 6, yorgunluk: 10 }); addLog('Sakin yurtta ekstra ders çalıştın.'); advancePeriod(); } }
+                    ];
+                }
+                return [
+                    { title: '📖 Sabah Etüdüne Katıl', sub: '+Ders, +Disiplin, +Yorgunluk', fn: () => { state.etutDoneToday = true; applyStats({ ders: 5, disiplin: 4, yorgunluk: 12, enerji: -8 }); state.player.location = '📚 Sınıf'; addLog('Sabah etüdüne zamanında katıldın. Hocalar takdir etti.', 'success'); advancePeriod(); } },
+                    { title: '🛌 Etüde Katılma (Riskli)', sub: '+Mutluluk, Dinlen | %30 Yakalanma!', fn: skipEtut },
+                    { title: '🍽️ Yemekhanede Kahvaltı', sub: 'Ücretsiz (-Açlık)', fn: () => { applyStats({ aclik: -35, susuzluk: -15, enerji: 8 }); state.player.location = '🍽️ Yemekhane'; addLog('Yemekhanede kahvaltı yaptın.'); advancePeriod(); } },
+                    { title: '🥪 Kantinden Kahvaltılık', sub: 'Kantini açar', fn: () => openTab('kantin') }
+                ];
+            }
+
+            if (p === 1) { // ÖĞLE
+                return [
+                    { title: '🍽️ Yemekhanede Öğle Yemeği', sub: 'Ücretsiz (-Açlık, +Enerji)', fn: () => { applyStats({ aclik: -40, susuzluk: -20, enerji: 10 }); state.player.location = '🍽️ Yemekhane'; addLog('Yemekhanede ücretsiz öğle yemeği yedin.'); advancePeriod(); } },
+                    { title: '🌯 100 TL’ye Dürüm Söyle', sub: '-100 TL (+Mutluluk, -Açlık)', fn: () => buyFoodSimple('Öğle Dürüm', 100, { aclik: -50, mutluluk: 12, enerji: 12 }) },
+                    { title: '⚽ Bahçede Futbol Oyna', sub: 'Ücretsiz (+Arkadaşlık, +Yorgunluk)', fn: () => { applyStats({ mutluluk: 10, yorgunluk: 15, susuzluk: 15 }); changeFriend('mirac', 4); changeFriend('acun', 4); state.player.location = '⚽ Bahçe'; addLog('Arkadaşlarla bahçede çekişmeli bir maç yaptınız!', 'success'); advancePeriod(); } },
+                    { title: '📝 Sınava / Derse Çalış', sub: '+Ders, +Yorgunluk', fn: () => { applyStats({ ders: 6, yorgunluk: 10, mutluluk: -2 }); state.player.location = '📚 Sınıf'; addLog('Öğle arasında ders tekrar ettin ve soru çözdün.'); advancePeriod(); } }
+                ];
+            }
+
+            if (p === 2) { // AKŞAM
+                return [
+                    { title: '🍽️ Yemekhanede Akşam Yemeği', sub: 'Ücretsiz (-Açlık)', fn: () => { applyStats({ aclik: -40, susuzluk: -20, enerji: 8 }); state.player.location = '🍽️ Yemekhane'; addLog('Yemekhanede akşam yemeğini yedin.'); advancePeriod(); } },
+                    { title: '🚶 Alibeyköy / Şabi Gezisi', sub: '-120 TL (+Mutluluk, +Arkadaşlık)', fn: () => {
+                        if (state.money < 120) return showToast('Yetersiz bakiye! (120 TL lazım)');
+                        addTransaction('Arkadaşlarla Alibeyköy / Şabi gezisi', -120);
+                        applyStats({ mutluluk: 16, aclik: -30, yorgunluk: 10 });
+                        changeFriend('memre', 5); changeFriend('mirac', 4); changeFriend('acun', 3);
+                        addLog('Arkadaşlarınla dışarı çıkıp Alibeyköy / Şabi tarafında keyifli vakit geçirdiniz!', 'success');
+                        addMemory('Alibeyköy / Şabi gezisinde unutulmaz sohbet.');
+                        advancePeriod();
+                    }},
+                    { title: '🧹 Oda Temizliği Yap', sub: 'Ücretsiz (+Disiplin, +Yorgunluk)', fn: () => { applyStats({ disiplin: 5, yorgunluk: 8, mutluluk: -2 }); state.player.location = '🛏️ Yurt'; addLog('Yurt odasını tertemiz yaptınız, Yemen Hoca memnun kaldı.'); advancePeriod(); } },
+                    { title: '☕ Kantinde Otur', sub: 'Arkadaşlarla sohbet', fn: () => openTab('kantin') }
+                ];
+            }
+
+            // GECE
+            return [
+                { title: '😴 Erken Uyu (Dinlen)', sub: '-Yorgunluk, +Enerji', fn: () => { state.sleptLate = false; applyStats({ yorgunluk: -35, enerji: 30, mutluluk: 4 }); state.player.location = '🛏️ Yurt'; addLog('Erkenden yattın ve güzel bir uyku çektin.'); advancePeriod(); } },
+                { title: '🗣️ Gece Sohbeti (Geç Yat)', sub: '+Arkadaşlık, +Mutluluk, Yarın Yorgunluk', fn: () => { state.sleptLate = true; applyStats({ mutluluk: 12, yorgunluk: 15 }); state.friends.forEach(f => f.level = clamp(f.level + 3)); addLog('Işıklar kapandıktan sonra arkadaşlarla fısıltıyla şakalaşıp sohbet ettiniz!', 'event'); addMemory('Yurtta gece yarısı yapılan efsane sohbet.'); advancePeriod(); } },
+                { title: '📚 Gece Etüdü / Çalışma', sub: '+Ders, Yarın Yorgunluk', fn: () => { state.sleptLate = true; applyStats({ ders: 7, yorgunluk: 18 }); addLog('Gece geç saate kadar masa lambası altında ders çalıştın.'); advancePeriod(); } },
+                { title: '🎲 Deneme Sınavına Gir', sub: 'Gerçekçi not hesaplaması', fn: takeExam }
+            ];
+        }
+
+        function skipEtut() {
+            const caught = Math.random() < 0.30; // Tam olarak %30 yakalanma ihtimali
+            if (caught) {
+                const admin = randomAdmin();
+                state.penalties++;
+                const discPenalty = 6 + state.penalties * 3;
+                applyStats({ disiplin: -discPenalty, mutluluk: -10, yorgunluk: -5 });
+                admin.opinion = clamp(admin.opinion - 8);
+                addLog(`🚨 YAKALANDIN! (%30 ihtimal) ${admin.name} (${admin.role}) seni yatakta yakaladı! Kademeli ceza #${state.penalties}: Disiplin -${discPenalty}.`, 'danger');
+                addMemory(`Sabah etüdünden kaçarken ${admin.name} tarafından yakalanış.`);
+                showModal('🚨 Etütte Yakalandın!', `<b>${admin.name}</b> (${admin.role}) seni odada yakaladı!<br><br>Bu senin <b>${state.penalties}.</b> disiplin ihlalin.<br>Disiplin sicilin <b>-${discPenalty}</b> düştü.`);
+            } else {
+                applyStats({ mutluluk: 14, enerji: 12, yorgunluk: -15 });
+                addLog('😌 Sabah etüdüne katılmadın ve kimseye yakalanmadın! Güzelce dinlendin.', 'success');
+            }
+            advancePeriod();
+        }
+
+        function takeExam() {
+            state.examsTaken++;
+            const fatiguePenalty = state.stats.yorgunluk > 70 ? -8 : 0;
+            const rand = Math.floor(Math.random() * 14) - 6;
+            const score = clamp(state.stats.ders + fatiguePenalty + rand);
+            applyStats({ yorgunluk: 12, mutluluk: score >= 70 ? 8 : -5 });
+            addLog(`📝 Deneme sınavı sonucun: ${score}/100 puan!`, score >= 70 ? 'success' : 'warning');
+            showModal('📝 Sınav Sonucu', `Ders başarın ve yorgunluk durumuna göre aldığın not:<br><br><div style="font-size:2rem; font-weight:800; color:var(--accent); text-align:center;">${score} / 100</div>`);
+            advancePeriod();
+        }
+
+        function buyFoodSimple(label, price, statChanges) {
+            if (state.money < price) return showToast(`Yetersiz bakiye! (${price} TL gerekli)`);
+            addTransaction(label, -price);
+            applyStats(statChanges);
+            addLog(`🍔 ${label} aldın (-${price} TL). Kalan bakiye: ${state.money} TL.`, 'success');
+            advancePeriod();
+        }
+
+        /* ================= SERBEST KOMUT ALGILAYICI ================= */
+        function handleFreeCommand() {
+            const input = document.getElementById('freeCommandInput');
+            const raw = input.value.trim();
+            if (!raw) return;
+            const txt = raw.toLowerCase();
+            input.value = '';
+
+            if (txt.includes('kantin')) {
+                openTab('kantin');
+                addLog(`"${raw}" → Kantin açıldı.`);
+                return;
+            }
+            if (txt.includes('etüt') && (txt.includes('katılma') || txt.includes('kaç'))) {
+                skipEtut();
+                return;
+            }
+            if (txt.includes('dürüm') && txt.includes('ısmarla')) {
+                const target = state.friends.find(f => txt.includes(f.name.toLowerCase())) || state.friends[0];
+                document.getElementById('moneyTargetFriend').value = target.name;
+                moneyAction('treat');
+                return;
+            }
+            if (txt.includes('uyu') || txt.includes('yat')) {
+                applyStats({ yorgunluk: -25, enerji: 20 });
+                addLog(`"${raw}" → Biraz kestirip dinlendin.`);
+                advancePeriod();
+                return;
+            }
+
+            // Yönetici veya arkadaşla konuşma kontrolü
+            const admin = state.admins.find(a => txt.includes(a.name.toLowerCase()));
+            if (admin) {
+                admin.opinion = clamp(admin.opinion + 2);
+                addLog(`👔 ${admin.name} ile konuştun. "${admin.style.split(',')[0]}" bir üslupla seni dinledi.`, 'event');
+                renderAll();
+                return;
+            }
+            const friend = state.friends.find(f => txt.includes(f.name.toLowerCase()));
+            if (friend) {
+                friend.level = clamp(friend.level + 3);
+                applyStats({ mutluluk: 5 });
+                addLog(`${friend.emoji} ${friend.name} ile "${raw}" üzerine sohbet ettiniz. Arkadaşlık +3!`);
+                renderAll();
+                return;
+            }
+
+            addLog(`✍️ Kararın uygulandı: "${raw}"`);
+            applyStats({ mutluluk: 2 });
+            renderAll();
+        }
+
+        /* ================= KANTİN SİSTEMİ ================= */
+        function addToCart(id) {
+            cart[id] = (cart[id] || 0) + 1;
+            renderCanteen();
+        }
+
+        function removeFromCart(id) {
+            if (!cart[id]) return;
+            cart[id]--;
+            if (cart[id] <= 0) delete cart[id];
+            renderCanteen();
+        }
+
+        function clearCart() {
+            cart = {};
+            renderCanteen();
+        }
+
+        function checkoutCart() {
+            let total = 0;
+            let count = 0;
+            let summary = [];
+            for (const [id, qty] of Object.entries(cart)) {
+                const p = state.canteen.find(x => x.id === id);
+                if (!p) continue;
+                total += Math.round(p.price * qty);
+                count += qty;
+                summary.push(`${qty}x ${p.name}`);
+            }
+            if (count === 0) return showToast('Sepetin boş!');
+            if (state.money < total) return showToast(`Yetersiz bakiye! Toplam: ${total} TL`);
+
+            addTransaction(`Kantin: ${summary.join(', ')}`, -total);
+            for (const [id, qty] of Object.entries(cart)) {
+                const p = state.canteen.find(x => x.id === id);
+                applyStats({
+                    aclik: -p.hunger * qty,
+                    susuzluk: -p.thirst * qty,
+                    enerji: p.energy * qty,
+                    mutluluk: p.happy * qty
+                });
+            }
+            addLog(`🥪 Kantinden alışveriş yaptın: ${summary.join(', ')} (-${total} TL). Kalan: ${state.money} TL.`, 'success');
+            cart = {};
+            renderAll();
+            showToast(`Alışveriş tamamlandı! (-${total} TL)`);
+        }
+
+        function sitAtCanteenWithFriends() {
+            applyStats({ mutluluk: 8, yorgunluk: -4 });
+            state.friends.forEach(f => f.level = clamp(f.level + 2));
+            addLog('☕ Kantinde arkadaşlarla oturup gülüp eğlendiniz!');
+            openTab('oyun');
+            renderAll();
+        }
+
+        /* ================= EKONOMİ İŞLEMLERİ ================= */
+        function moneyAction(type) {
+            const name = document.getElementById('moneyTargetFriend').value;
+            const rawVal = parseInt(document.getElementById('moneyAmount').value, 10);
+            const amount = Math.round(Math.max(10, isNaN(rawVal) ? 10 : rawVal));
+            const f = state.friends.find(x => x.name === name);
+            if (!f) return;
+
+            if (type === 'borrow') {
+                f.iOwe += amount;
+                addTransaction(`${f.name}'dan borç alındı`, amount);
+                addLog(`💸 ${f.name}'dan ${amount} TL borç aldın.`, 'warning');
+            } else if (type === 'repay') {
+                const pay = Math.min(amount, f.iOwe);
+                if (pay <= 0) return showToast(`${f.name}'a borcun yok.`);
+                if (state.money < pay) return showToast('Yetersiz bakiye!');
+                f.iOwe -= pay;
+                f.level = clamp(f.level + 4);
+                addTransaction(`${f.name}'a borç ödendi`, -pay);
+                addLog(`✅ ${f.name}'a ${pay} TL borcunu ödedin. Arkadaşlık arttı!`, 'success');
+            } else if (type === 'gift') {
+                if (state.money < amount) return showToast('Yetersiz bakiye!');
+                f.level = clamp(f.level + 5);
+                addTransaction(`${f.name}'a para verildi`, -amount);
+                addLog(`🤝 ${f.name}'a ${amount} TL verdin. Çok mutlu oldu!`, 'success');
+            } else if (type === 'treat') {
+                if (state.money < 100) return showToast('Yetersiz bakiye! (100 TL lazım)');
+                f.level = clamp(f.level + 8);
+                applyStats({ mutluluk: 8 });
+                addTransaction(`${f.name}'a dürüm ısmarlandı`, -100);
+                addLog(`🌯 ${f.name}'a 100 TL'ye dürüm ısmarladın! Arkadaşlık +8.`, 'success');
+                addMemory(`${f.name}'a dürüm ısmarladın.`);
+            }
+            renderAll();
+        }
+
+        /* ================= ARAYÜZ ÇİZİMİ (RENDER) ================= */
+        function openTab(tabId) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+            ['oyun', 'kantin', 'sosyal', 'ekonomi', 'sistem'].forEach(id => {
+                document.getElementById('tab-' + id).classList.toggle('hidden', id !== tabId);
+            });
+            renderAll();
+        }
+
+        function renderAll() {
+            if (!state) return;
+
+            document.getElementById('uiDate').textContent = `${state.date.day} ${MONTH_NAMES[state.date.month]} ${state.date.year} ${DAY_NAMES[state.date.dayOfWeek]}`;
+            document.getElementById('uiPeriod').textContent = `${PERIODS[state.periodIndex]} (${PERIOD_TIMES[state.periodIndex]})`;
+            document.getElementById('uiPlayerBadge').textContent = `${state.player.name} (${state.player.grade})`;
+            document.getElementById('uiMoney').textContent = `💰 ${state.money.toLocaleString('tr-TR')} TL`;
+            document.getElementById('uiDayType').textContent = state.date.dayOfWeek >= 5 ? 'Hafta Sonu' : 'Hafta İçi';
+            document.getElementById('sceneTitle').textContent = `${state.player.location} • ${PERIODS[state.periodIndex]}`;
+
+            // İstatistik çubukları
+            const defs = [
+                { key: 'mutluluk', label: '😊 Mutluluk', color: '#22c55e' },
+                { key: 'enerji', label: '⚡ Enerji', color: '#38bdf8' },
+                { key: 'yorgunluk', label: '😴 Yorgunluk', color: '#f59e0b' },
+                { key: 'aclik', label: '🍔 Açlık', color: '#ef4444' },
+                { key: 'susuzluk', label: '💧 Susuzluk', color: '#0ea5e9' },
+                { key: 'ders', label: '📚 Ders', color: '#a855f7' },
+                { key: 'disiplin', label: '⚖️ Disiplin', color: '#14b8a6' }
+            ];
+            document.getElementById('statsPanel').innerHTML = defs.map(d => `
+                <div class="stat-item">
+                    <div class="stat-header"><span>${d.label}</span><span class="stat-value">${state.stats[d.key]}</span></div>
+                    <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:${state.stats[d.key]}%; background:${d.color};"></div></div>
+                </div>
+            `).join('');
+
+            // Harita
+            document.getElementById('schoolMap').innerHTML = SCHOOL_ROOMS.map(room => {
+                const adminsHere = state.admins.filter(a => a.loc === room).map(a => a.name.split(' ')[0]);
+                const isHere = state.player.location === room;
+                return `<div class="map-room ${isHere ? 'here' : ''}">
+                    <div style="font-weight:700;">${room}${isHere ? ' (Sen)' : ''}</div>
+                    <div style="font-size:0.68rem; color:var(--text-muted);">${adminsHere.length ? adminsHere.join(', ') : '—'}</div>
+                </div>`;
+            }).join('');
+
+            // Hikaye günlüğü
+            document.getElementById('storyLog').innerHTML = state.logs.map(l => `
+                <div class="log-entry ${l.type}">
+                    <div class="log-meta">${l.meta}</div>
+                    <div>${l.text}</div>
+                </div>
+            `).join('');
+
+            // Eylemler
+            const actions = getPeriodActions();
+            const grid = document.getElementById('actionsGrid');
+            grid.innerHTML = '';
+            actions.forEach(act => {
+                const btn = document.createElement('button');
+                btn.className = 'action-btn';
+                btn.innerHTML = `<div>${act.title}</div><div class="action-sub">${act.sub}</div>`;
+                btn.onclick = act.fn;
+                grid.appendChild(btn);
+            });
+
+            renderCanteen();
+            renderSocial();
+            renderEconomy();
+        }
+
+        function renderCanteen() {
+            let total = 0, count = 0;
+            document.getElementById('canteenProducts').innerHTML = state.canteen.map(p => {
+                const qty = cart[p.id] || 0;
+                total += p.price * qty;
+                count += qty;
+                return `<div class="entity-card">
+                    <div class="entity-top">
+                        <b>${p.emoji} ${p.name}</b>
+                        <span class="badge">${p.price} TL</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
+                        <span style="font-size:0.74rem; color:var(--text-muted);">Açlık -${p.hunger} • ${p.thirst >= 0 ? 'Susuzluk -' + p.thirst : 'Susuzluk +' + Math.abs(p.thirst)}</span>
+                        <div style="display:flex; align-items:center; gap:6px;">
+                            <button class="btn-sm" onclick="removeFromCart('${p.id}')">-</button>
+                            <b style="min-width:18px; text-align:center;">${qty}</b>
+                            <button class="btn-sm btn-primary" onclick="addToCart('${p.id}')">+</button>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+            document.getElementById('cartTotalText').textContent = `${total.toLocaleString('tr-TR')} TL (${count} ürün)`;
+        }
+
+        function renderSocial() {
+            document.getElementById('friendsList').innerHTML = state.friends.map(f => `
+                <div class="entity-card">
+                    <div class="entity-top">
+                        <b>${f.emoji} ${f.name}</b>
+                        <span class="badge">${f.level}/100</span>
+                    </div>
+                    <div style="font-size:0.78rem; color:var(--text-muted);">${f.personality} • ${f.hobby}</div>
+                    <div style="font-size:0.76rem; color:var(--text-muted);">Borç durumum: ${f.iOwe} TL</div>
+                    <div class="stat-bar-bg"><div class="stat-bar-fill" style="width:${f.level}%; background:#38bdf8;"></div></div>
+                </div>
+            `).join('');
+
+            document.getElementById('adminsList').innerHTML = state.admins.map(a => `
+                <div class="entity-card">
+                    <div class="entity-top">
+                        <b>👔 ${a.name}</b>
+                        <span class="badge">${a.loc}</span>
+                    </div>
+                    <div style="font-size:0.76rem; color:var(--accent);">${a.role}</div>
+                    <div style="font-size:0.78rem; color:var(--text-muted);">${a.style}</div>
+                    <div style="font-size:0.74rem; color:var(--text-muted);">Görüşü: ${a.opinion}/100</div>
+                </div>
+            `).join('');
+
+            document.getElementById('memoriesList').innerHTML = state.memories.map(m => `<div>• ${m}</div>`).join('');
+        }
+
+        function renderEconomy() {
+            const totalDebt = state.friends.reduce((s, f) => s + f.iOwe, 0);
+            document.getElementById('debtSummaryBadge').textContent = `Toplam Borç: ${totalDebt} TL`;
+            document.getElementById('monthlySummaryText').innerHTML = `
+                • Bu Ay Gelir: <b style="color:var(--success);">+${state.monthlyIncome.toLocaleString('tr-TR')} TL</b><br>
+                • Bu Ay Gider: <b style="color:var(--danger);">-${state.monthlyExpense.toLocaleString('tr-TR')} TL</b><br>
+                • Güncel Bakiye: <b>${state.money.toLocaleString('tr-TR')} TL</b>
+            `;
+            document.getElementById('transactionsTable').innerHTML = state.transactions.map(t => `
+                <tr>
+                    <td>${t.date}</td>
+                    <td>${t.desc}</td>
+                    <td style="color:${t.amount >= 0 ? 'var(--success)' : 'var(--danger)'}; font-weight:700;">
+                        ${t.amount >= 0 ? '+' : ''}${t.amount} TL
+                    </td>
+                    <td>${t.balance.toLocaleString('tr-TR')} TL</td>
+                </tr>
+            `).join('');
+
+            document.getElementById('academicReport').innerHTML = `
+                • Ders Başarısı: <b>${state.stats.ders}/100</b><br>
+                • Disiplin Sicili: <b>${state.stats.disiplin}/100</b> (Toplam ceza: ${state.penalties})<br>
+                • Girilen Deneme Sınavı: <b>${state.examsTaken}</b><br>
+                • Toplam Geçen Gün: <b>${state.date.totalDays}</b>
+            `;
+        }
+
+        /* ================= AÇILIŞ KONTROLÜ ================= */
+        window.onload = function() {
+            if (localStorage.getItem(SAVE_KEY)) {
+                document.getElementById('resumeBtn').classList.remove('hidden');
+            }
+        };
+    </script>
+</body>
+</html>
+```
