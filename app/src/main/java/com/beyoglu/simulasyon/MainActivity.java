@@ -1,4 +1,3 @@
-```java
 package com.beyoglu.simulasyon;
 
 import android.annotation.SuppressLint;
@@ -90,4 +89,3 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 }
-```
